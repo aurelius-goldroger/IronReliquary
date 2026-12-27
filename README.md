@@ -1,6 +1,6 @@
-# Iron Reliquary — Protótipo 7v7 de Combate de Colossos (Unity 6)
+# Iron Reliquary — Protótipo 7v7 Grimdark Gótico (Unity 6)
 
-Jogo de ação rápida em **terceira pessoa** para **Windows e Linux** (com arquitetura modular preparada para futuro port Android), unindo **colossos blindados de escala monumental** (15m–30m, Escudos Aegis em camadas, Calor do Reator e 3 hardpoints de armas) com a **agilidade explosiva de propulsores, dash lateral e jump-jets** inspirada em *Hawken*.
+Jogo de ação rápida em **terceira pessoa** para **Windows e Linux** (com arquitetura modular preparada para futuro port Android), unindo **colossos blindados de estética grimdark gótica** (15m–30m, carapaças abobadadas, ombreiras curvas, pistões hidráulicos de latão, espada-serra, Escudos Aegis hexagonais em camadas e 3 hardpoints) com a **agilidade explosiva de propulsores, dash lateral e jump-jets** inspirada em *Hawken*.
 
 ---
 
@@ -11,20 +11,21 @@ Jogo de ação rápida em **terceira pessoa** para **Windows e Linux** (com arqu
 - **Git** (opcional: `git lfs install` para futuros assets binários).
 
 ### Passo a Passo Rápido
-1. Clone este repositório:
+1. Clone este repositório (ou baixe o ZIP da pré-release mais recente):
    ```bash
    git clone https://github.com/aurelius-goldroger/IronReliquary.git
    ```
 2. No **Unity Hub**, clique em **Add → Add project from disk** e selecione a pasta `IronReliquary`.
-3. Abra o projeto na **Unity 6 LTS** e aguarde a importação inicial dos pacotes URP/InputSystem/uGUI.
+3. Abra o projeto na **Unity 6 LTS** e aguarde a importação inicial dos pacotes.
+   - **Auto-Configuração URP:** Ao abrir o Editor, o `MvpProjectBootstrapper` detecta automaticamente a ausência de pipeline configurado, cria o `UniversalRenderPipelineAsset` (HDR, MSAA 4x, sombras suaves) e aplica em `GraphicsSettings` e `QualitySettings` — eliminando completamente o erro de materiais rosa/magenta.
 4. No menu superior da Unity, clique em:
    - **`Tools → Iron Reliquary → 1. Generate 7v7 Prototype Scene`**
-   *(Gera a cena `Assets/_Project/Scenes/IronSkirmish_7v7.unity`, o asset de configuração `ScriptableObject` e os materiais de retenção de shader URP com GUIDs nativos.)*
-5. Aperte **Play** (`Ctrl+P`)!
-   *(Nota: mesmo se você apertar Play em uma cena vazia antes do passo 4, o `IronReliquaryBootstrap` inicializa automaticamente a arena 7v7 para teste imediato.)*
+   *(Gera a cena `Assets/_Project/Scenes/IronSkirmish_7v7.unity` com iluminação grimdark, Post-Processing URP com Bloom/ACES, `ScriptableObject` de configuração e materiais de retenção de shader.)*
+5. Aperte **Play** (`Ctrl+P`)! No menu inicial você verá seu Colosso 3D rotacionando ao vivo na *Foundry Basilica* enquanto escolhe entre **Jackal**, **Paladin** e **Cathedral**.
 6. **Gerar executável Windows / Linux:**
    - **`Tools → Iron Reliquary → 2. Build Windows x64`** → `Builds/Windows/IronReliquary.exe`
    - **`Tools → Iron Reliquary → 3. Build Linux x64`** → `Builds/Linux/IronReliquary.x86_64`
+   - *(Opcional)* **`Tools → Iron Reliquary → 4. Open Free Asset Store Packs (Grimdark/VFX)`** abre buscas curadas de packs gratuitos da Unity Asset Store caso queira adicionar extras.
 
 ---
 

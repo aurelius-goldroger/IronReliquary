@@ -68,9 +68,6 @@ namespace IronReliquary.Gameplay
             GameObject arenaRoot = new GameObject("Arena_FoundryBasilica");
             ArenaLayout = ArenaBuilder.BuildFoundryBasilica(arenaRoot.transform);
 
-            // Configure Lighting & Atmosphere if scene has no directional sun
-            EnsureArenaLighting();
-
             // Setup Camera Rig
             Camera mainCam = Camera.main;
             if (mainCam == null)
@@ -80,8 +77,22 @@ namespace IronReliquary.Gameplay
                 mainCam = camGo.AddComponent<Camera>();
                 camGo.AddComponent<AudioListener>();
             }
-            mainCam.clearFlags = CameraClearFlags.SolidColor;
-            mainCam.backgroundColor = new Color(0.11f, 0.13f, 0.16f);
+
+            // Configure Grimdark Basilica Lighting, Sky & Atmosphere (with safe fallback)
+            ArenaBuilder.ApplyGrimdarkAtmosphere();
+            EnsureFallbackLighting();
+
+            if (RenderSettings.skybox != null)
+            {
+                mainCam.clearFlags = CameraClearFlags.Skybox;
+            }
+            else
+            {
+                mainCam.clearFlags = CameraClearFlags.SolidColor;
+                mainCam.backgroundColor = RenderSettings.fog
+                    ? RenderSettings.fogColor
+                    : new Color(0.11f, 0.13f, 0.16f);
+            }
 
             GameObject rigGo = new GameObject("MechCameraRig");
             CameraRig = rigGo.AddComponent<MechCameraRig>();
@@ -100,6 +111,10 @@ namespace IronReliquary.Gameplay
 
             IsInPreMatchSelection = true;
             IsPaused = false;
+            if (CameraRig != null)
+            {
+                CameraRig.SetMenuShowcaseMode(true);
+            }
             ApplyCursorState();
             OnMatchStateChanged?.Invoke();
         }
@@ -115,7 +130,11 @@ namespace IronReliquary.Gameplay
             if (IsInPreMatchSelection && PlayerUnit != null)
             {
                 PlayerUnit.SpawnAt(GetSpawnPosition(0, TeamId.Blue), GetSpawnRotation(TeamId.Blue), archetype);
-                CameraRig.SetTarget(PlayerUnit);
+                if (CameraRig != null)
+                {
+                    CameraRig.SetTarget(PlayerUnit);
+                    CameraRig.SetMenuShowcaseMode(true);
+                }
             }
             OnMatchStateChanged?.Invoke();
         }
@@ -127,7 +146,14 @@ namespace IronReliquary.Gameplay
             if (PlayerUnit != null)
             {
                 PlayerUnit.SpawnAt(GetSpawnPosition(0, TeamId.Blue), GetSpawnRotation(TeamId.Blue), SelectedPlayerArchetype);
-                CameraRig.SetTarget(PlayerUnit);
+                if (CameraRig != null)
+                {
+                    CameraRig.SetTarget(PlayerUnit);
+                }
+            }
+            if (CameraRig != null)
+            {
+                CameraRig.SetMenuShowcaseMode(false);
             }
             ApplyCursorState();
             OnMatchStateChanged?.Invoke();
@@ -158,7 +184,11 @@ namespace IronReliquary.Gameplay
                 MatchParticipant p = MatchState.Participants[i];
                 _units[i].SpawnAt(GetSpawnPosition(i, p.Team), GetSpawnRotation(p.Team), p.Archetype);
             }
-            CameraRig.SetTarget(PlayerUnit);
+            if (CameraRig != null)
+            {
+                CameraRig.SetTarget(PlayerUnit);
+                CameraRig.SetMenuShowcaseMode(false);
+            }
             IsInPreMatchSelection = false;
             IsPaused = false;
             ApplyCursorState();
@@ -340,28 +370,19 @@ namespace IronReliquary.Gameplay
             Cursor.visible = unlocked;
         }
 
-        private static void EnsureArenaLighting()
+        private static void EnsureFallbackLighting()
         {
-            Light existingSun = FindFirstObjectByType<Light>();
-            if (existingSun == null)
+            Light existingLight = FindFirstObjectByType<Light>();
+            if (existingLight == null)
             {
                 GameObject sunGo = new GameObject("FoundrySun_DirectionalLight");
                 Light sun = sunGo.AddComponent<Light>();
                 sun.type = LightType.Directional;
-                sun.intensity = 1.45f;
-                sun.color = new Color(1.0f, 0.90f, 0.78f);
+                sun.intensity = 1.65f;
+                sun.color = new Color(1.0f, 0.86f, 0.68f);
                 sun.shadows = LightShadows.Soft;
-                sunGo.transform.rotation = Quaternion.Euler(48f, -35f, 0f);
+                sunGo.transform.rotation = Quaternion.Euler(42f, -34f, 0f);
             }
-
-            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.28f, 0.34f, 0.42f);
-            RenderSettings.ambientEquatorColor = new Color(0.22f, 0.21f, 0.20f);
-            RenderSettings.ambientGroundColor = new Color(0.14f, 0.12f, 0.11f);
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.ExponentialSquared;
-            RenderSettings.fogColor = new Color(0.14f, 0.16f, 0.20f);
-            RenderSettings.fogDensity = 0.0022f;
         }
     }
 }
