@@ -1,0 +1,56 @@
+# Source & config text files
+*.cs text eol=lf
+*.asmdef text eol=lf
+*.asmref text eol=lf
+*.shader text eol=lf
+*.hlsl text eol=lf
+*.cginc text eol=lf
+*.compute text eol=lf
+*.json text eol=lf
+*.inputactions text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.xml text eol=lf
+*.csproj text eol=lf
+*.txt text eol=lf
+
+# Unity YAML assets: keep in Git (NOT LFS) so diffs and UnityYAMLMerge work cleanly
+[attr]unity-yaml -text merge=unityyamlmerge linguist-generated
+*.unity unity-yaml
+*.prefab unity-yaml
+*.asset unity-yaml
+*.mat unity-yaml
+*.anim unity-yaml
+*.controller unity-yaml
+*.overrideController unity-yaml
+*.playable unity-yaml
+*.mask unity-yaml
+*.mixer unity-yaml
+*.physicMaterial unity-yaml
+*.physicsMaterial unity-yaml
+*.meta text eol=lf linguist-generated
+
+# Binary media & 3D assets via Git LFS (ready for future art/audio expansion)
+*.fbx filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+*.blend filter=lfs diff=lfs merge=lfs -text
+*.glb filter=lfs diff=lfs merge=lfs -text
+*.gltf filter=lfs diff=lfs merge=lfs -text
+*.png filter=lfs diff=lfs merge=lfs -text
+*.tga filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.tif filter=lfs diff=lfs merge=lfs -text
+*.tiff filter=lfs diff=lfs merge=lfs -text
+*.exr filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+*.wav filter=lfs diff=lfs merge=lfs -text
+*.ogg filter=lfs diff=lfs merge=lfs -text
+*.mp3 filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.ttf filter=lfs diff=lfs merge=lfs -text
+*.otf filter=lfs diff=lfs merge=lfs -text
+*.lighting filter=lfs diff=lfs merge=lfs -text
+*.bytes filter=lfs diff=lfs merge=lfs -text
